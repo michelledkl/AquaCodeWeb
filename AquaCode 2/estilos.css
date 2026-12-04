@@ -1,0 +1,414 @@
+/* =========================================
+   AquaCode - Hoja de estilos
+   Paleta: negro y azul rey
+   ========================================= */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --negro: #0a0a0a;          /* fondo (mismo negro del logo) */
+  --superficie: #11151f;     /* tarjetas y secciones alternas */
+  --borde: #222a3d;
+  --azul: #2b60dc;           /* azul rey del logo */
+  --azul-claro: #6b8ff0;
+  --azul-brillo: rgba(43, 96, 220, 0.45);
+  --texto: #e9edf5;
+  --texto-suave: #9aa4b9;
+  --radio: 14px;
+}
+
+/* ---------- 2. Base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Sora", system-ui, sans-serif;
+  background: var(--negro);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--azul-claro); }
+p { color: var(--texto-suave); }
+p + p { margin-top: 14px; }
+
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+h2 { font-size: 1.8rem; margin-bottom: 12px; }
+h3 { font-size: 1.1rem; margin-bottom: 6px; }
+
+:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 3px; }
+
+.contenedor { width: min(1100px, 90%); margin: 0 auto; }
+.seccion { padding: 72px 0; }
+.seccion-alterna { background: var(--superficie); }
+.intro { max-width: 60ch; margin-bottom: 36px; }
+
+/* ---------- 3. Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 5%;
+  background: var(--negro);
+  border-bottom: 1px solid var(--borde);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--texto);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.marca img { width: 50px; }
+
+.navbar nav { display: flex; gap: 4px; }
+
+.navbar nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.navbar nav a:hover { color: var(--texto); }
+.navbar nav a.activo { background: var(--azul); color: #fff; }
+
+/* El logo tiene fondo oscuro: "lighten" lo funde con el fondo de la página */
+.marca img, .hero-logo img { mix-blend-mode: lighten; }
+
+/* ---------- 4. Botones ---------- */
+.botones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.boton {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px solid var(--azul);
+  border-radius: 999px;
+  background: var(--azul);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.boton:hover { box-shadow: 0 0 24px var(--azul-brillo); }
+.boton-borde { background: transparent; color: var(--texto); }
+.boton:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+.tarjeta .boton { margin-top: 16px; }
+.grid + .boton { margin-top: 32px; }
+
+/* ---------- 5. Hero (inicio) y cabecera (otras páginas) ---------- */
+.hero {
+  padding: 64px 0 24px;
+  background: radial-gradient(circle closest-side at 75% 50%, rgba(43, 96, 220, 0.22), transparent);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero h1 { margin-bottom: 18px; }
+.hero p { max-width: 46ch; margin-bottom: 28px; font-size: 1.1rem; }
+
+.hero-logo { position: relative; }
+.hero-logo img { width: min(400px, 100%); margin-left: auto; }
+
+/* Ventana de código flotante sobre el logo */
+.codigo {
+  position: absolute;
+  left: 0;
+  bottom: -16px;
+  padding: 16px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  font: 0.9rem/1.7 ui-monospace, Consolas, monospace;
+}
+
+.codigo p { margin-bottom: 6px; font-size: 0.8rem; }
+.codigo .clave { color: var(--azul-claro); }
+.codigo .comentario { color: var(--texto-suave); }
+
+.cabecera {
+  padding-top: 64px;
+  background: radial-gradient(600px 220px at 85% 0%, rgba(43, 96, 220, 0.22), transparent);
+}
+
+.cabecera p { max-width: 60ch; margin: 12px 0 36px; font-size: 1.05rem; }
+
+/* Ola de agua animada (separador) */
+.ola {
+  height: 40px;
+  background: url("img/ola.svg") repeat-x 0 center / 200px 40px;
+  animation: fluir 10s linear infinite;
+}
+
+@keyframes fluir { to { background-position-x: 200px; } }
+
+/* ---------- 6. Tarjetas, rejillas e íconos ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.centrado { align-items: center; }
+.grid-ancha { grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); }
+
+.tarjeta {
+  padding: 28px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.seccion-alterna .tarjeta { background: var(--negro); }
+
+.icono {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(43, 96, 220, 0.15);
+  color: var(--azul-claro);
+  font-size: 1.4rem;
+}
+
+/* Pasos numerados unidos por una "manguera" punteada */
+.pasos { list-style: none; counter-reset: paso; row-gap: 48px; }
+
+.pasos li {
+  position: relative;
+  padding-top: 32px;
+  border-top: 2px dashed var(--azul);
+  counter-increment: paso;
+}
+
+.pasos li::before {
+  content: counter(paso);
+  position: absolute;
+  top: -17px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Diagrama de flujo vertical */
+.flujo { list-style: none; }
+
+.flujo > li {
+  position: relative;
+  margin-left: 8px;
+  padding: 0 0 26px 32px;
+  border-left: 2px dashed var(--azul);
+}
+
+.flujo > li:last-child { border-color: transparent; }
+
+.flujo > li::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--azul);
+  box-shadow: 0 0 12px var(--azul-brillo);
+}
+
+/* Etiquetas redondeadas (tecnologías y opciones del flujo) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; list-style: none; }
+
+.chips li {
+  padding: 6px 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* Estado de avance del proyecto */
+.etiqueta {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 12px;
+  border: 1px solid var(--azul);
+  border-radius: 999px;
+  color: var(--azul-claro);
+  font-size: 0.85rem;
+}
+
+.etiqueta-activa { background: var(--azul); color: #fff; }
+.etiqueta-pendiente { border-color: var(--borde); color: var(--texto-suave); }
+
+/* Barra de nivel (vista previa del panel) */
+.barra {
+  height: 10px;
+  margin: 8px 0 4px;
+  background: var(--borde);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra span { display: block; height: 100%; background: var(--azul); }
+
+/* Lista con íconos de verificación */
+.lista-check { list-style: none; margin: 20px 0 12px; }
+.lista-check li { padding: 5px 0; }
+.lista-check i { margin-right: 8px; color: var(--azul-claro); }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--azul);
+  font-size: 1.3rem;
+  font-weight: 700;
+  box-shadow: 0 0 24px var(--azul-brillo);
+}
+
+.precio { color: var(--texto); font-size: 2.6rem; font-weight: 700; }
+
+/* Franja azul destacada */
+.banda { padding: 56px 0; background: var(--azul); }
+.banda p { max-width: 60ch; margin-bottom: 24px; color: rgba(255, 255, 255, 0.85); }
+.banda .boton { background: #fff; border-color: #fff; color: var(--azul); }
+
+/* ---------- 7. Tablas ---------- */
+.tabla-scroll { overflow-x: auto; margin-top: 8px; }
+.subtitulo { margin-top: 56px; }
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+.seccion-alterna .tabla { background: var(--negro); }
+
+.tabla th, .tabla td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+}
+
+.tabla th { background: var(--azul); color: #fff; }
+.tabla td { color: var(--texto-suave); }
+.tabla td:first-child { color: var(--texto); font-weight: 600; white-space: nowrap; }
+
+/* ---------- 8. Formularios ---------- */
+.campo { margin-bottom: 18px; }
+.campo label { display: block; margin-bottom: 6px; font-size: 0.9rem; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--negro);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  font: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px var(--azul-brillo);
+}
+
+.columna { display: grid; gap: 24px; align-content: start; }
+
+/* ---------- 9. Panel de monitoreo ---------- */
+.aviso {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  background: rgba(43, 96, 220, 0.08);
+  border: 1px solid var(--azul);
+  border-radius: var(--radio);
+}
+
+.panel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.medidor { text-align: center; }
+
+.gota {
+  width: 150px;
+  margin: 20px auto 8px;
+  filter: drop-shadow(0 0 20px var(--azul-brillo));
+}
+
+#nivel-agua { fill: var(--azul); transition: y 1s, height 1s; }
+.contorno { fill: none; stroke: var(--azul-claro); stroke-width: 3; }
+
+.valor { color: var(--texto); font-size: 2.6rem; font-weight: 700; }
+
+.dato {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.dato input, .dato select { width: 140px; }
+
+.encendida { color: var(--azul-claro); text-shadow: 0 0 12px var(--azul-brillo); }
+.apagada { color: var(--texto-suave); }
+
+/* ---------- 10. Pie de página ---------- */
+.pie {
+  padding: 32px 0;
+  border-top: 1px solid var(--borde);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ---------- 11. Celular y tablet ---------- */
+@media (max-width: 800px) {
+  .navbar { position: static; flex-direction: column; padding-bottom: 12px; }
+  .navbar nav { flex-wrap: wrap; justify-content: center; }
+  .hero-grid, .panel { grid-template-columns: 1fr; }
+  .hero { background: none; }
+  .hero-logo { order: -1; }
+  .hero-logo img { width: 280px; margin: 0 auto; }
+  .codigo { position: static; width: fit-content; margin: -40px auto 0; }
+  .seccion { padding: 56px 0; }
+}
+
+/* Respeta a quien prefiere menos animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .ola { animation: none; }
+  #nivel-agua { transition: none; }
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaCode | Desarrollo de software</title>
+  <link rel="icon" href="img/logo.png">
+  <!-- Fuente e íconos (se cargan desde internet) -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="estilos.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <header class="navbar">
+    <a href="index.html" class="marca">
+      <img src="img/logo.png" alt="Logo de AquaCode">
+      AquaCode
+    </a>
+    <nav>
+      <a href="index.html" class="activo">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="riego.html">AquaCode Riego</a>
+      <a href="monitoreo.html">Demo</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Portada -->
+    <section class="hero">
+      <div class="contenedor hero-grid">
+        <div>
+          <h1>Software a la medida que resuelve problemas reales</h1>
+          <p>Somos AquaCode, una empresa de desarrollo de software. Creamos aplicaciones web y soluciones de automatización accesibles, eficientes y sostenibles para personas, colegios y comunidades.</p>
+          <div class="botones">
+            <a href="servicios.html" class="boton">Ver servicios</a>
+            <a href="riego.html" class="boton boton-borde">Conocer AquaCode Riego</a>
+          </div>
+        </div>
+
+        <div class="hero-logo">
+          <img src="img/logo.png" alt="">
+          <div class="codigo">
+            <p>riego.js</p>
+<pre><span class="comentario">// Riega solo si hace falta</span>
+<span class="clave">if</span> (humedad &lt; minimo) {
+  encenderBomba();
+}</pre>
+          </div>
+        </div>
+      </div>
+      <div class="ola"></div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2>Qué hacemos</h2>
+        <p class="intro">Diseñamos y programamos herramientas digitales que automatizan procesos y mejoran la vida de las personas.</p>
+
+        <div class="grid">
+          <article class="tarjeta">
+            <span class="icono"><i class="bi bi-window"></i></span>
+            <h3>Aplicaciones web</h3>
+            <p>Plataformas que funcionan en computador, tablet y celular.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="icono"><i class="bi bi-code-slash"></i></span>
+            <h3>Software a la medida</h3>
+            <p>Herramientas diseñadas desde las necesidades de cada cliente.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="icono"><i class="bi bi-cpu"></i></span>
+            <h3>IoT y automatización</h3>
+            <p>Sensores y Arduino conectados a la web para controlar procesos a distancia.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="icono"><i class="bi bi-tools"></i></span>
+            <h3>Soporte y mantenimiento</h3>
+            <p>Acompañamos cada sistema después de entregarlo.</p>
+          </article>
+        </div>
+        <a href="servicios.html" class="boton boton-borde">Ver todos los servicios</a>
+      </div>
+    </section>
+
+    <!-- Producto estrella -->
+    <section class="seccion seccion-alterna">
+      <div class="contenedor grid centrado">
+        <!-- Vista previa de la aplicación -->
+        <article class="tarjeta">
+          <h3>Huerta escolar</h3>
+          <p>Humedad del suelo: 62%</p>
+          <div class="barra"><span style="width: 62%"></span></div>
+          <div class="dato"><span>Bomba de agua</span><strong class="apagada">Apagada</strong></div>
+          <div class="dato"><span>Modo de riego</span><strong>Automático</strong></div>
+          <div class="dato"><span>Conexión Wi-Fi</span><strong class="encendida">Conectado</strong></div>
+        </article>
+
+        <div>
+          <h2>AquaCode Riego</h2>
+          <p>Nuestro producto estrella: un sistema de riego automático con sensor de humedad, bomba de agua y una aplicación web propia para monitorear y controlar el riego.</p>
+          <ul class="lista-check">
+            <li><i class="bi bi-check2"></i>Riega solo cuando el suelo lo necesita</li>
+            <li><i class="bi bi-check2"></i>Control remoto por Wi-Fi</li>
+            <li><i class="bi bi-check2"></i>Historial de consumo y alertas</li>
+            <li><i class="bi bi-check2"></i>Kit completo por $180.000 COP</li>
+          </ul>
+          <div class="botones">
+            <a href="riego.html" class="boton">Ver el producto</a>
+            <a href="monitoreo.html" class="boton boton-borde">Probar la demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2>Cómo trabajamos</h2>
+        <p class="intro">Cada proyecto pasa por cuatro etapas, de la idea al software funcionando.</p>
+
+        <ol class="grid pasos">
+          <li>
+            <h3>Analizamos</h3>
+            <p>Identificamos los requerimientos funcionales y no funcionales.</p>
+          </li>
+          <li>
+            <h3>Diseñamos</h3>
+            <p>Definimos la estructura, los módulos y la interfaz.</p>
+          </li>
+          <li>
+            <h3>Desarrollamos</h3>
+            <p>Programamos e integramos la aplicación con el hardware necesario.</p>
+          </li>
+          <li>
+            <h3>Probamos</h3>
+            <p>Verificamos el funcionamiento con pruebas prácticas antes de entregar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Llamado a la acción -->
+    <section class="banda">
+      <div class="contenedor">
+        <h2>¿Tienes una idea? La convertimos en software</h2>
+        <p>Cuéntanos qué proceso quieres automatizar o qué aplicación necesitas.</p>
+        <a href="contacto.html" class="boton">Cuéntanos tu proyecto</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <p><strong>AquaCode</strong>, desarrollo de software.</p>
+    <p>Proyecto productivo SENA, ficha 3331420. Colegio Comfandi Calipso, Cali.</p>
+  </footer>
+
+</body>
+</html>

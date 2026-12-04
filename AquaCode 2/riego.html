@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaCode Riego | AquaCode</title>
+  <link rel="icon" href="img/logo.png">
+  <!-- Fuente e íconos (se cargan desde internet) -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="estilos.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <header class="navbar">
+    <a href="index.html" class="marca">
+      <img src="img/logo.png" alt="Logo de AquaCode">
+      AquaCode
+    </a>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="riego.html" class="activo">AquaCode Riego</a>
+      <a href="monitoreo.html">Demo</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cabecera">
+      <div class="contenedor">
+        <h1>AquaCode Riego</h1>
+        <p>Nuestro producto estrella: un sistema de riego automático con sensor de humedad, bomba de agua y aplicación web propia. Hoy es un proyecto en desarrollo para la huerta escolar.</p>
+      </div>
+      <div class="ola"></div>
+    </section>
+
+    <!-- Problema y solución -->
+    <section class="seccion">
+      <div class="contenedor grid">
+        <div>
+          <h2>El problema que resuelve</h2>
+          <p>En la huerta escolar, el riego tradicional desperdicia agua, la distribuye de forma desigual y necesita supervisión constante, lo que afecta el crecimiento de los cultivos.</p>
+          <p>AquaCode Riego mide la humedad del suelo y controla el suministro de agua desde una aplicación web, para regar solo lo necesario y animar a estudiantes y docentes a cuidar la huerta.</p>
+        </div>
+        <article class="tarjeta">
+          <span class="icono"><i class="bi bi-globe-americas"></i></span>
+          <h3>ODS 6: agua limpia y saneamiento</h3>
+          <p>El proyecto promueve el uso responsable y sostenible del agua, reduce su desperdicio y contribuye a una gestión más eficiente de este recurso.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Funcionamiento -->
+    <section class="seccion seccion-alterna">
+      <div class="contenedor grid">
+        <div>
+          <h2>Cómo funciona</h2>
+          <p>El sensor mide la humedad del suelo y envía los datos al Arduino, que los procesa y los muestra en la aplicación web. Según el nivel detectado, el sistema activa la bomba cuando hace falta regar o la mantiene apagada. El proceso se repite de forma continua.</p>
+        </div>
+
+        <ol class="flujo">
+          <li><h3>Se enciende el sistema</h3></li>
+          <li><h3>El sensor mide la humedad del suelo</h3></li>
+          <li><h3>El Arduino recibe los datos</h3></li>
+          <li><h3>La aplicación web muestra la humedad</h3></li>
+          <li>
+            <h3>¿El suelo necesita agua?</h3>
+            <ul class="chips">
+              <li>Sí: se activa la bomba y riega</li>
+              <li>No: la bomba sigue apagada</li>
+            </ul>
+          </li>
+          <li><h3>Se actualizan los datos y el ciclo continúa</h3></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Kit y propuesta de valor -->
+    <section class="seccion">
+      <div class="contenedor grid">
+        <article class="tarjeta">
+          <h2>Kit AquaCode Riego</h2>
+          <p class="precio">$180.000</p>
+          <p>COP por unidad</p>
+          <ul class="lista-check">
+            <li><i class="bi bi-check2"></i>Arduino R3 y módulo relé</li>
+            <li><i class="bi bi-check2"></i>Sensor de humedad del suelo</li>
+            <li><i class="bi bi-check2"></i>Minibomba de agua</li>
+            <li><i class="bi bi-check2"></i>Cables, conectores y porta pila</li>
+            <li><i class="bi bi-check2"></i>Acceso a la aplicación web</li>
+          </ul>
+          <a href="contacto.html" class="boton">Pedir un kit</a>
+        </article>
+
+        <div>
+          <h2>¿Por qué elegirlo?</h2>
+          <p>Orbit B-hyve, Rain Bird y Rachio 3 ofrecen riego automatizado con apps móviles. AquaCode Riego se diferencia por:</p>
+          <ul class="lista-check">
+            <li><i class="bi bi-check2"></i>Una aplicación web propia, sin plataformas comerciales externas</li>
+            <li><i class="bi bi-check2"></i>Un precio accesible para colegios y hogares</li>
+            <li><i class="bi bi-check2"></i>Adaptarse a cada usuario y crecer con más sensores</li>
+          </ul>
+          <p>Pensado para huertas escolares, agricultores, jardineros, hogares e instituciones.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Funcionalidades y características -->
+    <section class="seccion seccion-alterna">
+      <div class="contenedor">
+        <h2>Funcionalidades de la aplicación</h2>
+        <div class="tabla-scroll">
+          <table class="tabla">
+            <tr><th>Código</th><th>Funcionalidad</th><th>Descripción</th></tr>
+            <tr><td>RF-01</td><td>Registro y login</td><td>Crear cuenta e iniciar sesión</td></tr>
+            <tr><td>RF-02</td><td>Catálogo y tienda</td><td>Ver el kit y gestionar pedidos</td></tr>
+            <tr><td>RF-03</td><td>Pagos y cupones</td><td>Procesar pagos y aplicar descuentos</td></tr>
+            <tr><td>RF-04</td><td>Vincular IoT</td><td>Asociar el Arduino Wi-Fi con un ID único</td></tr>
+            <tr><td>RF-05</td><td>Monitoreo en vivo</td><td>Ver la humedad del suelo en tiempo real</td></tr>
+            <tr><td>RF-06</td><td>Riego automático</td><td>Activar la bomba según el umbral configurado</td></tr>
+            <tr><td>RF-07</td><td>Riego manual</td><td>Encender o apagar la bomba remotamente</td></tr>
+            <tr><td>RF-08</td><td>Parámetros</td><td>Definir la humedad mínima y máxima</td></tr>
+            <tr><td>RF-09</td><td>Historial y consumo</td><td>Ver gráficas y ahorro de agua</td></tr>
+            <tr><td>RF-10</td><td>Alertas</td><td>Avisar humedad crítica o fallo de Wi-Fi</td></tr>
+          </table>
+        </div>
+
+        <h2 class="subtitulo">Características técnicas</h2>
+        <div class="tabla-scroll">
+          <table class="tabla">
+            <tr><th>Código</th><th>Atributo</th><th>Descripción</th></tr>
+            <tr><td>RNF-01</td><td>Usabilidad</td><td>Interfaz clara e intuitiva para estudiantes y docentes</td></tr>
+            <tr><td>RNF-02</td><td>Responsividad</td><td>Adaptable a PC, tablet y celular</td></tr>
+            <tr><td>RNF-03</td><td>Respuesta</td><td>Actualización y control en menos de 3 segundos</td></tr>
+            <tr><td>RNF-04</td><td>Disponibilidad</td><td>Operación continua 24/7 con energía</td></tr>
+            <tr><td>RNF-05</td><td>Seguridad</td><td>Claves cifradas y acceso por cuenta</td></tr>
+            <tr><td>RNF-06</td><td>Hardware</td><td>Arduino, relé, sensor y bomba</td></tr>
+            <tr><td>RNF-07</td><td>Modularidad</td><td>Plataforma web propia, escalable a más sensores</td></tr>
+            <tr><td>RNF-08</td><td>Eficiencia</td><td>Ahorro de agua y energía alineado al ODS 6</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avance del proyecto -->
+    <section class="seccion">
+      <div class="contenedor">
+        <h2>Avance del proyecto</h2>
+        <p class="intro">AquaCode Riego se construye por etapas. Así va el desarrollo.</p>
+
+        <ol class="grid pasos">
+          <li>
+            <h3>Requerimientos</h3>
+            <p>Necesidades de monitoreo y control de la huerta escolar.</p>
+            <span class="etiqueta">Completado</span>
+          </li>
+          <li>
+            <h3>Diseño</h3>
+            <p>Estructura y funciones de la aplicación web.</p>
+            <span class="etiqueta">Completado</span>
+          </li>
+          <li>
+            <h3>Desarrollo e integración</h3>
+            <p>Conexión de la aplicación con los sensores y el prototipo.</p>
+            <span class="etiqueta etiqueta-activa">En desarrollo</span>
+          </li>
+          <li>
+            <h3>Pruebas</h3>
+            <p>Humedad, consumo de agua, frecuencia de riego y estado de las plantas.</p>
+            <span class="etiqueta etiqueta-pendiente">Próximamente</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Llamado a la acción -->
+    <section class="banda">
+      <div class="contenedor">
+        <h2>Mira cómo funciona la aplicación</h2>
+        <p>Prueba el panel de monitoreo con datos simulados: humedad en tiempo real, riego automático y control manual de la bomba.</p>
+        <a href="monitoreo.html" class="boton">Probar la demo</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <p><strong>AquaCode</strong>, desarrollo de software.</p>
+    <p>Proyecto productivo SENA, ficha 3331420. Colegio Comfandi Calipso, Cali.</p>
+  </footer>
+
+</body>
+</html>

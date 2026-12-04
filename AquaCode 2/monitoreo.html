@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoreo | AquaCode</title>
+  <link rel="icon" href="img/logo.png">
+  <!-- Fuente e íconos (se cargan desde internet) -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="estilos.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <header class="navbar">
+    <a href="index.html" class="marca">
+      <img src="img/logo.png" alt="Logo de AquaCode">
+      AquaCode
+    </a>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="riego.html">AquaCode Riego</a>
+      <a href="monitoreo.html" class="activo">Demo</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cabecera">
+      <div class="contenedor">
+        <h1>Demo: panel de AquaCode Riego</h1>
+        <p>Así funciona la aplicación web de nuestro producto estrella: humedad del suelo en tiempo real, estado de la bomba y control del riego.</p>
+      </div>
+      <div class="ola"></div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <p class="aviso">
+          <i class="bi bi-info-circle"></i>
+          Demostración con datos simulados. Cuando el Arduino esté conectado por Wi-Fi, el panel mostrará las lecturas reales del sensor.
+        </p>
+
+        <div class="panel">
+          <!-- Medidor: la gota se llena según la humedad -->
+          <article class="tarjeta medidor">
+            <h2>Humedad del suelo</h2>
+            <svg class="gota" viewBox="0 0 100 130" aria-hidden="true">
+              <defs>
+                <clipPath id="forma-gota">
+                  <path d="M50 5 C40 25 10 55 10 85 A40 40 0 0 0 90 85 C90 55 60 25 50 5 Z"/>
+                </clipPath>
+              </defs>
+              <rect id="nivel-agua" x="0" y="59" width="100" height="71" clip-path="url(#forma-gota)"/>
+              <path class="contorno" d="M50 5 C40 25 10 55 10 85 A40 40 0 0 0 90 85 C90 55 60 25 50 5 Z"/>
+            </svg>
+            <p class="valor"><span id="humedad">55</span>%</p>
+            <p id="mensaje">La humedad está en el rango ideal.</p>
+          </article>
+
+          <!-- Controles del riego -->
+          <article class="tarjeta">
+            <h2>Control de riego</h2>
+            <div class="dato">
+              <span>Bomba de agua</span>
+              <strong id="estado-bomba" class="apagada">Apagada</strong>
+            </div>
+            <div class="dato">
+              <label for="modo">Modo de riego</label>
+              <select id="modo">
+                <option value="auto">Automático</option>
+                <option value="manual">Manual</option>
+              </select>
+            </div>
+            <div class="dato">
+              <label for="minimo">Humedad mínima (%)</label>
+              <input type="number" id="minimo" value="40" min="0" max="100">
+            </div>
+            <div class="dato">
+              <label for="maximo">Humedad máxima (%)</label>
+              <input type="number" id="maximo" value="70" min="0" max="100">
+            </div>
+            <button id="boton-bomba" class="boton" disabled>Encender bomba</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <p><strong>AquaCode</strong>, desarrollo de software.</p>
+    <p>Proyecto productivo SENA, ficha 3331420. Colegio Comfandi Calipso, Cali.</p>
+  </footer>
+
+  <script src="js/monitoreo.js"></script>
+</body>
+</html>

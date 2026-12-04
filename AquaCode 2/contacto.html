@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | AquaCode</title>
+  <link rel="icon" href="img/logo.png">
+  <!-- Fuente e íconos (se cargan desde internet) -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="estilos.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <header class="navbar">
+    <a href="index.html" class="marca">
+      <img src="img/logo.png" alt="Logo de AquaCode">
+      AquaCode
+    </a>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="riego.html">AquaCode Riego</a>
+      <a href="monitoreo.html">Demo</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html" class="activo">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cabecera">
+      <div class="contenedor">
+        <h1>Contacto</h1>
+        <p>Cuéntanos tu idea o el proceso que quieres automatizar. También puedes pedir tu kit AquaCode Riego.</p>
+      </div>
+      <div class="ola"></div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor grid">
+        <!-- Formulario conectado a FormSubmit (https://formsubmit.co), envía los mensajes por correo.
+             Cambiar TU_CORREO@ejemplo.com por el correo donde quieren recibir los mensajes. -->
+        <form class="tarjeta" action="https://formsubmit.co/aqua2.0@yopmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde la página de AquaCode">
+          <input type="hidden" name="_template" value="table">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="email" required>
+          </div>
+          <div class="campo">
+            <label for="servicio">¿Qué necesitas?</label>
+            <select id="servicio" name="servicio">
+              <option>Aplicación web</option>
+              <option>Software a la medida</option>
+              <option>IoT y automatización</option>
+              <option>Kit AquaCode Riego</option>
+              <option>Soporte y mantenimiento</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="boton">Enviar mensaje</button>
+        </form>
+
+        <div class="columna">
+          <article class="tarjeta">
+            <span class="icono"><i class="bi bi-clipboard-check"></i></span>
+            <h3>Encuesta de mercado</h3>
+            <p>Ayúdanos a conocer tus necesidades respondiendo nuestra encuesta.</p>
+            <!-- Cambiar "#" por el enlace del formulario de la encuesta -->
+            <a href="#" class="boton boton-borde">Responder la encuesta</a>
+          </article>
+          <article class="tarjeta">
+            <span class="icono"><i class="bi bi-geo-alt"></i></span>
+            <h3>Dónde estamos</h3>
+            <p>Colegio Comfandi Calipso, Cali, Colombia.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="icono"><i class="bi bi-mortarboard"></i></span>
+            <h3>SENA</h3>
+            <p>Centro de Electricidad y Automatización Industrial. Programa de articulación con la media técnica.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <p><strong>AquaCode</strong>, desarrollo de software.</p>
+    <p>Proyecto productivo SENA, ficha 3331420. Colegio Comfandi Calipso, Cali.</p>
+  </footer>
+
+</body>
+</html>
